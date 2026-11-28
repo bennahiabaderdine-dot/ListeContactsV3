@@ -18,7 +18,7 @@
             android:textStyle="bold"
             android:paddingBottom="16dp"/>
 
-        <!-- Photo du contact -->
+
         <ImageView
             android:id="@+id/imgDetailPhoto"
             android:layout_width="120dp"
@@ -27,21 +27,21 @@
             android:scaleType="centerCrop"
             android:contentDescription="Photo du contact"/>
 
-        <!-- Galerie -->
+
         <Button
             android:id="@+id/btnGalerie"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Choisir une photo"/>
 
-        <!-- Caméra -->
+
         <Button
             android:id="@+id/btnCamera"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Prendre une photo"/>
 
-        <!-- Informations du contact -->
+
         <EditText
             android:id="@+id/edtNom"
             android:layout_width="match_parent"
@@ -70,7 +70,6 @@
             android:hint="Adresse e-mail"
             android:inputType="textEmailAddress"/>
 
-        <!-- Coordonnées GPS -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -93,35 +92,30 @@
             android:hint="Longitude"
             android:inputType="numberDecimal|numberSigned"/>
 
-        <!-- Carte -->
         <Button
             android:id="@+id/btnCarte"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Voir sur la carte"/>
 
-        <!-- Appel -->
         <Button
             android:id="@+id/btnAppeler"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Appeler"/>
 
-        <!-- E-mail -->
         <Button
             android:id="@+id/btnEmail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Envoyer un e-mail"/>
 
-        <!-- Enregistrer -->
         <Button
             android:id="@+id/btnEnregistrer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Enregistrer"/>
 
-        <!-- Supprimer -->
         <Button
             android:id="@+id/btnSupprimer"
             android:layout_width="match_parent"
@@ -130,7 +124,6 @@
             android:backgroundTint="@android:color/holo_red_dark"
             android:textColor="@android:color/white"/>
 
-        <!-- Annuler -->
         <Button
             android:id="@+id/btnAnnuler"
             android:layout_width="match_parent"

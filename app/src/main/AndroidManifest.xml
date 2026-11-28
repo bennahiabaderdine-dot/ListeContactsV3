@@ -23,12 +23,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ListeContactsV3">
 
-        <!-- Google Maps API Key -->
         <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="${MAPS_API_KEY}" />
 
-        <!-- Configuration FileProvider pour la caméra -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -41,7 +39,6 @@
 
         </provider>
 
-        <!-- Activité principale -->
         <activity
             android:name=".MainActivity"
             android:exported="true"

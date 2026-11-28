@@ -24,7 +24,6 @@ class DetailContactFragment : Fragment() {
     private var nouvellePhotoUri: String? = null
     private var isActionHandled = false
 
-    // Launcher pour la caméra
     private val cameraLauncher =
         registerForActivityResult(ActivityResultContracts.TakePicture()) { success ->
             val uri = photoUri
@@ -37,7 +36,6 @@ class DetailContactFragment : Fragment() {
             }
         }
 
-    // Launcher pour la galerie
     private val galleryLauncher =
         registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
             if (uri != null) {
@@ -117,7 +115,6 @@ class DetailContactFragment : Fragment() {
                 parentFragmentManager.popBackStack()
                 return
             }
-            // Afficher les informations du contact existant
             nom.setText(contact.nom)
             prenom.setText(contact.prenom)
             telephone.setText(contact.telephone)
@@ -134,24 +131,20 @@ class DetailContactFragment : Fragment() {
             }
             btnSupprimer.visibility = View.VISIBLE
         } else {
-            // Nouveau contact
             btnSupprimer.visibility = View.GONE
         }
 
         nouvellePhotoUri = null
         photoUri = null
 
-        // Choisir une photo depuis la galerie
         view.findViewById<Button>(R.id.btnGalerie).setOnClickListener {
             galleryLauncher.launch("image/*")
         }
 
-        // Prendre une photo
         view.findViewById<Button>(R.id.btnCamera).setOnClickListener {
             ouvrirCamera()
         }
 
-        // Appeler
         view.findViewById<Button>(R.id.btnAppeler).setOnClickListener {
             val numero = telephone.text.toString().trim()
             if (numero.isBlank()) {
@@ -166,7 +159,6 @@ class DetailContactFragment : Fragment() {
             }
         }
 
-        // Envoyer un e-mail
         view.findViewById<Button>(R.id.btnEmail).setOnClickListener {
             val adresse = email.text.toString().trim()
             if (adresse.isBlank()) {
@@ -183,7 +175,6 @@ class DetailContactFragment : Fragment() {
             }
         }
 
-        // Supprimer le contact avec boîte de dialogue de confirmation (Oui / Non)
         btnSupprimer.setOnClickListener {
             if (isActionHandled) return@setOnClickListener
             if (contactId != -1) {
@@ -202,7 +193,6 @@ class DetailContactFragment : Fragment() {
             }
         }
 
-        // Enregistrer (Création ou Modification)
         btnEnregistrer.setOnClickListener {
             if (isActionHandled) return@setOnClickListener
 
@@ -224,7 +214,6 @@ class DetailContactFragment : Fragment() {
                 return@setOnClickListener
             }
 
-            // 2. Validation Prénom
             if (nouveauPrenom.isEmpty()) {
                 prenom.error = "Prénom obligatoire"
                 message("Le prénom est obligatoire")
@@ -236,7 +225,6 @@ class DetailContactFragment : Fragment() {
                 return@setOnClickListener
             }
 
-            // 3. Validation Téléphone
             if (nouveauTelephone.isEmpty()) {
                 telephone.error = "Téléphone obligatoire"
                 message("Le téléphone est obligatoire")
@@ -249,7 +237,6 @@ class DetailContactFragment : Fragment() {
                 return@setOnClickListener
             }
 
-            // Vérification unicité du numéro de téléphone
             val existingContactWithPhone = ContactRepository.contacts.find { it.telephone == nouveauTelephone }
             if (existingContactWithPhone != null && (contactId == -1 || existingContactWithPhone.id != contactId)) {
                 telephone.error = "Ce numéro existe déjà"
@@ -257,7 +244,6 @@ class DetailContactFragment : Fragment() {
                 return@setOnClickListener
             }
 
-            // 4. Validation E-mail
             if (nouveauEmail.isEmpty()) {
                 email.error = "E-mail obligatoire"
                 message("L'e-mail est obligatoire")
@@ -269,7 +255,6 @@ class DetailContactFragment : Fragment() {
                 return@setOnClickListener
             }
 
-            // 5. Validation Latitude & Longitude
             val texteLat = latitude.text.toString().trim()
             val texteLng = longitude.text.toString().trim()
 
@@ -304,7 +289,6 @@ class DetailContactFragment : Fragment() {
             val finalPhotoUri = nouvellePhotoUri ?: contact?.photoUri
 
             if (contactId == -1) {
-                // Créer un nouveau contact
                 ContactRepository.addContact(
                     nouveauNom,
                     nouveauPrenom,
@@ -316,7 +300,6 @@ class DetailContactFragment : Fragment() {
                 )
                 message("Contact ajouté avec succès")
             } else if (contact != null) {
-                // Modifier le contact existant
                 contact.nom = nouveauNom
                 contact.prenom = nouveauPrenom
                 contact.telephone = nouveauTelephone
@@ -332,12 +315,10 @@ class DetailContactFragment : Fragment() {
             parentFragmentManager.popBackStack()
         }
 
-        // Annuler sans enregistrer
         view.findViewById<Button>(R.id.btnAnnuler).setOnClickListener {
             parentFragmentManager.popBackStack()
         }
 
-        // Voir sur la carte
         view.findViewById<Button>(R.id.btnCarte).setOnClickListener {
             val texteLat = latitude.text.toString().trim()
             val texteLng = longitude.text.toString().trim()
